@@ -68,7 +68,8 @@ ll mod_pow(ll a, ll b, ll m = MOD)
     a %= m;
     while (b)
     {
-        if (b & 1) res = mod_mul(res, a, m);
+        if (b & 1)
+            res = mod_mul(res, a, m);
         a = mod_mul(a, a, m);
         b >>= 1;
     }
@@ -91,7 +92,8 @@ struct Comb
     }
     ll nCr(int n, int r)
     {
-        if (r < 0 || r > n) return 0;
+        if (r < 0 || r > n)
+            return 0;
         return mod_mul(fact[n], mod_mul(inv_fact[r], inv_fact[n - r]));
     }
 };
@@ -102,18 +104,70 @@ struct Comb
 template <typename T>
 void read(vector<T> &v)
 {
-    for (auto &x : v) cin >> x;
+    for (auto &x : v)
+        cin >> x;
 }
 template <typename T>
 void print(const vector<T> &v)
 {
-    for (auto &x : v) cout << x << ' ';
+    for (auto &x : v)
+        cout << x << ' ';
     cout << endl;
 }
 
 void solve()
 {
-    
+    int n;
+    cin >> n;
+    vi a(n);
+    read(a);
+
+    vector<int> ans;
+    ans.pb(a[0]);
+
+    for (int i = 1; i + 1 < n; i++)
+    {
+        if (a[i] > a[i - 1] && a[i] > a[i + 1])
+            ans.pb(a[i]);
+
+        else if (a[i] < a[i - 1] && a[i] < a[i + 1])
+            ans.pb(a[i]);
+    }
+
+    ans.pb(a[n - 1]);
+
+    cout << ans.size() << endl;
+    print(ans);
+
+    // vector<int> ans1, ans2;
+    // int j = 0;
+    // int mini = p[0];
+    // int maxi = p[0];
+    // for (int i = 0; i < n-1; i++)
+    // {
+    //     if (p[i] > mini)
+    //     {
+    //         ans1.pb(mini);
+    //         mini = p[i];
+    //     }
+    //     if (p[i] < maxi)
+    //     {
+    //         ans2.pb(maxi);
+    //         maxi = p[i];
+    //     }
+    // }
+
+    // // if (sz(ans1) == 0)
+    // // {
+    // // }
+    // if (sz(ans1) > sz(ans2) || sz(ans1) == 0)
+    // {
+    //     cout << sz(ans2) << endl;
+    //     print(ans2);
+    //     return;
+    // }
+    // cout << sz(ans1) << endl;
+    // print(ans1);
 }
 
 int main()

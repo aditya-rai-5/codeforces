@@ -68,7 +68,8 @@ ll mod_pow(ll a, ll b, ll m = MOD)
     a %= m;
     while (b)
     {
-        if (b & 1) res = mod_mul(res, a, m);
+        if (b & 1)
+            res = mod_mul(res, a, m);
         a = mod_mul(a, a, m);
         b >>= 1;
     }
@@ -91,7 +92,8 @@ struct Comb
     }
     ll nCr(int n, int r)
     {
-        if (r < 0 || r > n) return 0;
+        if (r < 0 || r > n)
+            return 0;
         return mod_mul(fact[n], mod_mul(inv_fact[r], inv_fact[n - r]));
     }
 };
@@ -102,18 +104,48 @@ struct Comb
 template <typename T>
 void read(vector<T> &v)
 {
-    for (auto &x : v) cin >> x;
+    for (auto &x : v)
+        cin >> x;
 }
 template <typename T>
 void print(const vector<T> &v)
 {
-    for (auto &x : v) cout << x << ' ';
+    for (auto &x : v)
+        cout << x << ' ';
     cout << endl;
 }
 
 void solve()
 {
-    
+    int n;
+    cin >> n;
+    vi a(n);
+    vector<pii> num;
+    for (int i = 0; i < n; i++)
+    {
+        cin >> a[i];
+        if (a[i] < i + 1)
+            num.pb({a[i], i + 1});
+    }
+    ll ans = 0;
+    sort(all(num));
+    int p = sz(num);
+    for (int i = 0; i < p - 1; i++)
+    {
+        int idx = num[i].se;
+        // for (int j = sz(num) - 1; j > i; j--)
+        // {
+        //     if (num[j].fi <= idx)
+        //         break;
+        //     ans++;
+        // }
+        int pos = lower_bound(
+                      num.begin() + i, num.end(), make_pair(idx + 1, -1)) -
+                  num.begin();
+
+        ans += (p - pos);
+    }
+    cout << ans << endl;
 }
 
 int main()
