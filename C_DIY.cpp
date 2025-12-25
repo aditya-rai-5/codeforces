@@ -119,43 +119,72 @@ void solve()
 {
     int n;
     cin >> n;
-    vi a(n);
+    vll a(n);
     read(a);
-
     sort(all(a));
-    map<int, int> myMap;
-    int cnt = 0;
-    int curr = a[0];
-    int two = 0;
-    int four = 0;
+    map<int, int> mp;
+    vll b, c;
     for (int i = 0; i < n; i++)
     {
-        if (a[i] == curr)
+        mp[a[i]]++;
+        if (mp[a[i]] == 2)
         {
-            cnt++;
-        }
-        else
-        {
-            if (cnt >= 2)
-            {
-                myMap[cnt] = curr;
-                curr = a[i];
-                two++;
-            }
-            if (cnt > 4)
-            {
-                four += 1;
-            }
-            cnt = 0;
+            mp[a[i]] = 0;
+            c.pb(a[i]);
         }
     }
-    if (four == 0 && two < 4)
+
+    if (sz(c) < 4)
     {
         NO;
         return;
     }
 
-    
+    YES;
+
+    sort(all(c));
+
+    int k = sz(c);
+
+    cout << c[0] << ' ' << c[1] << ' ' << c[0] << ' ' << c[k - 1] << ' ' << c[k - 2] << ' ' << c[k - 1] << ' ' << c[k - 2] << ' ' << c[1] << endl;
+
+    // for (int i = 0; i < n; i++)
+    // {
+
+    // }
+
+    // sort(all(a));
+    // map<int, int> myMap;
+    // int cnt = 0;
+    // int curr = a[0];
+    // int two = 0;
+    // int four = 0;
+    // for (int i = 0; i < n; i++)
+    // {
+    //     if (a[i] == curr)
+    //     {
+    //         cnt++;
+    //     }
+    //     else
+    //     {
+    //         if (cnt >= 2)
+    //         {
+    //             myMap[cnt] = curr;
+    //             curr = a[i];
+    //             two++;
+    //         }
+    //         if (cnt > 4)
+    //         {
+    //             four += 1;
+    //         }
+    //         cnt = 0;
+    //     }
+    // }
+    // if (four == 0 && two < 4)
+    // {
+    //     NO;
+    //     return;
+    // }
 }
 
 int main()
