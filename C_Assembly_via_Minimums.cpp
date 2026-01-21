@@ -119,13 +119,26 @@ void solve()
 {
     int n;
     cin >> n;
-    vll b((n * n - n) / 2);
-
     ll k = (n * n - n) / 2;
-    while (k >= 0)
+    vll b(k);
+
+    read(b);
+
+    sort(all(b));
+    int i = 0;
+    vi ans;
+    int h = n - 1;
+
+    while (i < k)
     {
-        for(int )
+        ans.pb(b[i]);
+        i += h;
+        h--;
     }
+
+    ans.pb(b.back());
+
+    print(ans);
 }
 
 int main()

@@ -117,12 +117,12 @@ void print(const vector<T> &v)
 
 struct DSU
 {
-    vector<int> parent, rankv;
+    vector<int> parent, rank;
 
     DSU(int n)
     {
         parent.resize(n + 1);
-        rankv.assign(n + 1, 0);
+        rank.assign(n + 1, 0);
         for (int i = 1; i <= n; i++)
             parent[i] = i;
     }
@@ -141,13 +141,13 @@ struct DSU
         if (a == b)
             return;
 
-        if (rankv[a] < rankv[b])
+        if (rank[a] < rank[b])
             swap(a, b);
 
         parent[b] = a;
 
-        if (rankv[a] == rankv[b])
-            rankv[a]++;
+        if (rank[a] == rank[b])
+            rank[a]++;
     }
 };
 

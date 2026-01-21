@@ -121,11 +121,8 @@ void solve()
 {
     int n;
     cin >> n;
-    vi a(n + 1);
-    fr(1, n + 1)
-    {
-        cin >> a[i];
-    }
+    vi a(n);
+    read(a);
 
     if (n == 1)
     {
@@ -133,7 +130,16 @@ void solve()
         return;
     }
 
-    
+    vi dp(n + 1, 1e9);
+    dp[n] = 0;
+    for (int i = n - 1; i >= 0; i--)
+    {
+        if (i + a[i] + 1 <= n)
+            dp[i] = min(dp[i + a[i] + 1], dp[i]);
+        dp[i] = min(dp[i], 1 + dp[i + 1]);
+    }
+
+    cout << dp[0] << endl;
 }
 
 int main()

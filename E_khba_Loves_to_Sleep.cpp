@@ -117,55 +117,7 @@ void print(const vector<T> &v)
 
 void solve()
 {
-    int n, k, x;
-    cin >> n >> k >> x;
-    vi a(n);
-    read(a);
-
-    if (n <= k)
-    {
-        set<int> st;
-        int j = 0;
-        for (int i = 0; i < n; i++)
-        {
-            cout << a[i] << ' ';
-            st.insert(a[i]);
-            j++;
-        }
-        for (int i = 0; i < x; i++)
-        {
-            if (j == k)
-                break;
-            if (st.count(i))
-                continue;
-            cout << i << ' ';
-            j++;
-        }
-        cout << endl;
-        return;
-    }
-    sort(a.begin(), a.end());
-
-    vector<pll> num;
-
-    num.push_back({a[0] - 0, 0});
-
-    for (int i = 0; i + 1 < n; i++)
-    {
-        ll len = a[i + 1] - a[i];
-        ll pos = (a[i] + a[i + 1]) / 2;
-        num.push_back({len / 2, pos});
-    }
-
-    num.push_back({x - a[n - 1], x});
-
-    sort(num.rbegin(), num.rend());
-
-    for (int i = 0; i < k; i++)
-    {
-        cout << num[i].second << " ";
-    }
-    cout << "\n";
+    
 }
 int main()
 {
