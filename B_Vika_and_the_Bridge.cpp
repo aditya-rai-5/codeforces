@@ -116,38 +116,136 @@ void print(const vector<T> &v)
 }
 
 int n, k;
-int f(const vi &a, int mid)
-{
-     int mx = 0;
-     int st = 0;
+vi a;
 
+bool f(int mid)
+{
+     int op = 0;
+     set<int> st;
+     int idx = mid;
      for (int i = 1; i <= n; i++)
      {
-          if (a[i] == mid)
+          if (i <= mid)
           {
-               mx = max(mx, i - st - 1);
-               st = i;
+               st.insert(a[i]);
+          }
+          else
+          {
+               st.erase(a[i - mid - 1]);
+               if (st.count(a[i]))
+               {
+                    idx = i;
+                    st.insert(a[i]);
+               }
+               else if (i - idx > mid)
+               {
+                    op++;
+                    idx = i;
+               }
           }
      }
 
-     mx = min(mx, n - st);
-     return mx;
+     if (idx == n && op <= 1)
+     {
+          return true;
+     }
+     return false;
 }
 
 void solve()
 {
      cin >> n >> k;
-     vi a(n + 1);
+     a.resize(n + 1);
      for (int i = 1; i <= n; i++)
           cin >> a[i];
 
-     ll ans = n;
-
-     for (int i = 1; i <= k; i++)
+     vi2 freq(k + 1, {0});
+     for (int i = 1; i <= n; i++)
      {
-          ans = min(ans, (ll)f(a, i));
+          freq[a[i]].pb(i);
      }
 
+     int ans = INT_MAX;
+     for (auto arr : freq)
+     {
+          arr.push_back(n + 1);
+
+          int m = sz(arr);
+          int idx = 0;
+          int mx = -1;
+          for (int i = 1; i < m; i++)
+          {
+               if (arr[i] - arr[i - 1] > mx)
+               {
+                    mx = max(arr[i] - arr[i - 1], mx);
+                    idx = i;
+               }
+          }
+
+          // cout << idx << endl;
+          // print(arr);
+
+          int sub = 0;
+          vi pref(m + 2, 0);
+          for (int i = 1; i < m; i++)
+          {
+               if (i == idx)
+               {
+                    // int f = arr[i];
+                    // int g = arr[i - 1];
+                    // // pref[i] = ;
+                    int q = (arr[i] - arr[i - 1] - 1) / 2;
+                    // cout << arr[i] - arr[i - 1] << " " << i << endl;
+                    sub = max(sub, q);
+               }
+               else
+               {
+                    sub = max(sub, arr[i] - arr[i - 1] - 1);
+                    pref[i] = arr[i] - arr[i - 1] - 1;
+               }
+          }
+
+          ans = min(ans, sub);
+     }
+     // print(arr);
+     // cout << ans << endl;
+     // sort(all(pref));
+     // print(pref);
+     // int mx = pref[sz(pref) - 1];
+     // int sec_mx = pref[sz(pref) - 2];
+     // int new_mx = mx / 2;
+     // int sub = max(new_mx, sec_mx);
+     // cout << new_mx << ' ' << sec_mx << ' ' << sub << ' ';
+     // ans = min(ans, sub);
+     // vi pref(sz(arr) + 2, 0);
+     // if (sz(arr) > 0)
+     // {
+     //      pref[1] = arr[0];
+     // }
+     // for (int i = 1; i < sz(arr); i++)
+     // {
+     //      pref[i + 1] = arr[i] - arr[i - 1] - 1;
+     // }
+     // if (sz(arr) > 1)
+     //      pref[sz(arr) + 1] = n - arr[sz(arr) - 1];
+     // ll ans = 1;
+
+     // int st = 0;
+     // int end = n;
+
+     // while (end >= st)
+     // {
+     //      int mid = (end + st) / 2;
+     //      if (f(mid))
+     //      {
+     //           ans = mid;
+     //           end = mid - 1;
+     //      }
+     //      else
+     //      {
+     //           st = mid + 1;
+     //      }
+     // }
      cout << ans << endl;
 }
 

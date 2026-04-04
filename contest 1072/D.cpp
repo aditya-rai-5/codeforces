@@ -150,7 +150,6 @@ void solve()
             int L = *prev(it);
 
             sub_ans += sub(R - j - 1) + sub(j - L - 1) - sub(R - L - 1);
-
             st.insert(j);
         }
     }

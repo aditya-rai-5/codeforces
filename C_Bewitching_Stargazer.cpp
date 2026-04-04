@@ -117,37 +117,23 @@ void print(const vector<T> &v)
 ll n, k;
 ll ans;
 
-void f(ll a, ll b)
-{
-     if (b - a + 1 < k)
-     {
-          return;
-     }
-
-     if ((b - a + 1) % 2 == 0)
-     {
-          ll mid = (b + a) / 2;
-          f(a, mid);
-     }
-     else
-     {
-          ll mid = (a + b) / 2;
-          ll len = (b - a + 1);
-          ll k = n - mid;
-          ll terms = k / len;
-          ll cur = n + len * terms;
-          ans += cur;
-          f(a, mid - 1);
-     }
-}
-
 void solve()
 {
      cin >> n >> k;
      ans = 0;
 
-     f(1, n);
+     ll n1 = n;
+     ll sub = 2;
+     int p = 0;
+     while (n >= k)
+     {
+          if (n & 1)
+               ans += pow(2, p);
+          n >>= 1;
+          p++;
+     }
 
+     ans = (n1 + 1) * ans / 2;
      cout << ans << endl;
 }
 

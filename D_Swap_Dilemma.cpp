@@ -70,7 +70,8 @@ ll mod_pow(ll a, ll b, ll m = MOD)
     a %= m;
     while (b)
     {
-        if (b & 1) res = mod_mul(res, a, m);
+        if (b & 1)
+            res = mod_mul(res, a, m);
         a = mod_mul(a, a, m);
         b >>= 1;
     }
@@ -93,7 +94,8 @@ struct Comb
     }
     ll nCr(int n, int r)
     {
-        if (r < 0 || r > n) return 0;
+        if (r < 0 || r > n)
+            return 0;
         return mod_mul(fact[n], mod_mul(inv_fact[r], inv_fact[n - r]));
     }
 };
@@ -104,17 +106,46 @@ struct Comb
 template <typename T>
 void read(vector<T> &v)
 {
-    for (auto &x : v) cin >> x;
+    for (auto &x : v)
+        cin >> x;
 }
 template <typename T>
 void print(const vector<T> &v)
 {
-    for (auto &x : v) cout << x << ' ';
+    for (auto &x : v)
+        cout << x << ' ';
     cout << endl;
 }
 
 void solve()
 {
+    int n;
+    cin >> n;
+    vi a(n + 1, 0), b(n + 1, 0), c(n + 1, 0), d(n + 1, 0);
+    for (int i = 0; i < n; i++)
+    {
+        cin >> a[i + 1];
+        c[i + 1] = a[i + 1];
+    }
+    for (int i = 1; i <= n; i++)
+    {
+        cin >> b[i];
+        d[i] = b[i];
+    }
+
+    if (a == b)
+    {
+        YES;
+        return;
+    }
+
+    sort(all(d)), sort(all(c));
+    if (c != d)
+    {
+        NO;
+        return;
+    }
+
     
 }
 
