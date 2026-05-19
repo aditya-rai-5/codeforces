@@ -23,6 +23,8 @@ using pll = pair<ll, ll>;
 #define fi first
 #define se second
 #define endl '\n'
+#define fr(a, b) for (int i = (a); i < (b); ++i)
+#define fr1(i, a, b) for (int i = (a); i < (b); ++i)
 
 void fast_io()
 {
@@ -103,20 +105,54 @@ struct Comb
     }
 };
 
+struct Sieve
+{
+    vector<int> min_prime, primes;
+    Sieve(int n)
+    {
+        min_prime.assign(n + 1, 0);
+        for (int i = 2; i <= n; ++i)
+        {
+            if (min_prime[i] == 0)
+            {
+                min_prime[i] = i;
+                primes.push_back(i);
+            }
+            for (int p : primes)
+            {
+                if (p > min_prime[i] || (long long)i * p > n)
+                    break;
+                min_prime[i * p] = p;
+            }
+        }
+    }
+    bool is_prime(int x) { return x > 1 && min_prime[x] == x; }
+    vector<int> factorize(int x)
+    {
+        vector<int> res;
+        while (x > 1)
+        {
+            res.push_back(min_prime[x]);
+            x /= min_prime[x];
+        }
+        return res;
+    }
+};
+
 #define YES cout << "YES\n"
 #define NO cout << "NO\n"
 
 template <typename T>
-void read(vector<T> &v)
+void read(vector<T> &v, int start = 0)
 {
-    for (auto &x : v)
-        cin >> x;
+    for (int i = start; i < sz(v); ++i)
+        cin >> v[i];
 }
 template <typename T>
-void print(const vector<T> &v)
+void print(const vector<T> &v, int start = 0)
 {
-    for (auto &x : v)
-        cout << x << ' ';
+    for (int i = start; i < sz(v); ++i)
+        cout << v[i] << ' ';
     cout << endl;
 }
 
@@ -124,101 +160,64 @@ void solve()
 {
     int n, k;
     cin >> n >> k;
-    vi a(n);
-    read(a);
-    vi b(n);
-    read(b);
-    // multiset<int> st1, st2;
-    // map<int, pii> mp;
-    // int dif = 0;
-    // for (int i = 0; i < k; i++)
-    // {
-    //     if (b[i] != -1)
-    //         mp[b[i]].second++;
-    //     else
-    //         dif++;
-    //     // st1.insert(a[i]);
-    //     mp[a[i]].first++;
-    // }
-    // for (auto p : mp)
-    // {
-    //     if (p.second.first < p.second.second)
-    //     {
-    //         NO;
-    //         return;
-    //     }
-    // }
+    vi a(n), b(n);
+    read(a), read(b);
+    mapi mp;
+    fr(0, k) mp[a[i]]++;
 
-    // int l = n - k;
-    // int r = k - 1;
+    for (int i = 0; i < k; i++)
+    {
+        bool ok = true;
+        for (int j = i; j < n; j += k)
+            if (a[i] != a[j])
+            {
+                ok = false;
+                break;
+            }
 
-    // for (int i = k; i < n; i++)
-    // {
-    //     // if (b[i] == -1)
-    //     // continue;
-    //     if (i < l || i > r)
-    //     {
-    //         // {
-    //         //     if (b[i] != a[i])
-    //         //     {
-    //         //         NO;
-    //         //         return;
-    //         //     }
-    //         if (mp[b[i]].second > mp[b[i]].first)
-    //         {
-    //             NO;
-    //             return;
-    //         }
-    //         if (b[i - k] == -1)
-    //             dif--;
-    //         else
-    //             mp[b[i - k]].second--;
-    //         if (b[i] == -1)
-    //             dif++;
-    //         else
-    //             mp[b[i]].second++;
-    //         mp[a[i - k]].first--;
-    //         mp[a[i]].first++;
-    //         if (dif < 0)
-    //         {
-    //             NO;
-    //             return;
-    //         }
-    //         if (mp[a[i]].second > mp[a[i]].first)
-    //         {
-    //             NO;
-    //             return;
-    //         }
-    //     }
-    // }
-    // // int j = dif;
-    // // for (int i = k; i < n; i++)
-    // // {
-    // //     // auto it = st1.find(a[i - k]);
-    // // }
-    // // YES;
-    // // for (int i = 0; i < k; i++)
-    // // {
-    // // }
-    // if (l <= r)
-    // {
-    //     multiset<int> st;
-    //     map<int, int> mp1, mp2;
-    //     for (int i = l; i <= r; i++)
-    //         st.insert(a[i]), mp1[a[i]]++;
-    //     for (int i = l; i <= r; i++)
-    //     {
-    //         if (b[i] == -1)
-    //             continue;
-    //         if (!st.count(b[i]))
-    //         {
-    //             mp2[b[i]]++;
-    //             // NO;
-    //             return;
-    //         }
-    //     }
-    // }
-    
+        int cur = -1;
+        if (ok)
+        {
+            int val = -1;
+            for (int j = i; j < n; j += k)
+            {
+                if (b[j] == -1)
+                    continue;
+                if (val == -1)
+                    val = b[j];
+                else if (val != b[j])
+                {
+                    NO;
+                    return;
+                }
+            }
+            cur = val;
+        }
+        else
+        {
+            for (int j = i; j < n; j += k)
+                if (b[j] != -1 && b[j] != a[j])
+                {
+                    NO;
+                    return;
+                }
+            cur = a[i];
+        }
+
+        if (cur != -1)
+            if (mp.count(cur))
+            {
+                mp[cur]--;
+                if (mp[cur] == 0)
+                    mp.erase(cur);
+            }
+            else
+            {
+                NO;
+                return;
+            }
+    }
+    YES;
 }
 
 int main()

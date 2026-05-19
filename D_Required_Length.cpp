@@ -73,7 +73,8 @@ ll mod_pow(ll a, ll b, ll m = MOD)
     a %= m;
     while (b)
     {
-        if (b & 1) res = mod_mul(res, a, m);
+        if (b & 1)
+            res = mod_mul(res, a, m);
         a = mod_mul(a, a, m);
         b >>= 1;
     }
@@ -96,7 +97,8 @@ struct Comb
     }
     ll nCr(int n, int r)
     {
-        if (r < 0 || r > n) return 0;
+        if (r < 0 || r > n)
+            return 0;
         return mod_mul(fact[n], mod_mul(inv_fact[r], inv_fact[n - r]));
     }
 };
@@ -107,25 +109,109 @@ struct Comb
 template <typename T>
 void read(vector<T> &v)
 {
-    for (auto &x : v) cin >> x;
+    for (auto &x : v)
+        cin >> x;
 }
 template <typename T>
 void print(const vector<T> &v)
 {
-    for (auto &x : v) cout << x << ' ';
+    for (auto &x : v)
+        cout << x << ' ';
     cout << endl;
 }
 
+struct cmp
+{
+    bool operator()(pll &a, pll &b)
+    {
+        if (a.first == b.first)
+            return a.second < b.second; // smaller second first
+        return a.first > b.first;       // larger first first
+    }
+};
+
 void solve()
 {
-    
+    ll n, x;
+    cin >> n >> x;
+
+    // auto mx = [&](ll x)
+    // {
+    //     // ll result = 0;
+    //     // // int k=0;
+    //     // ll cnt=0;
+    //     pair<ll, int> res;
+    //     res.first = 0;
+    //     while (x > 0)
+    //     {
+    //         res.first = max<ll>(res.first, x % 10);
+    //         x /= 10;
+    //         res.second++;
+    //     }
+    //     return res;
+    // };
+
+    // if (mx(x).first <= 1)
+    // {
+    //     cout << -1 << endl;
+    //     return;
+    // }
+
+    int ans = INT_MAX;
+    map<ll, int> mp;
+    priority_queue<pair<ll, ll>, vector<pair<ll, ll>>, cmp> pq;
+    mp[x] = 0;
+    pq.push({x, 0});
+    while (!pq.empty())
+    {
+        /* code */
+        auto [node, step] = pq.top();
+        pq.pop();
+        if (step > mp[node])
+            continue;
+
+        string s = to_string(node);
+        if (s.length() == n)
+        {
+            ans = min<ll>(ans, step);
+            // cout << step << endl;
+            // return;
+            continue;
+        }
+        if (s.length() > n)
+            continue;
+
+        bool vis[10] = {false};
+        for (char c : s)
+        {
+            ll digit = c - '0';
+            if (digit > 1 && !vis[digit])
+            {
+                ll next = digit * node;
+                if (mp.find(next) == mp.end() || step + 1 < mp[next])
+                {
+                    mp[next] = step + 1;
+                    pq.push({next, step + 1});
+                }
+                vis[digit] = true;
+            }
+        }
+    }
+    if (ans == INT_MAX)
+    {
+        cout << -1 << endl;
+        return;
+    }
+    cout << ans << endl;
+    // cout << (ans == INT_MAX) ? -1 : ans << endl;
+    // cout << (ans == INT_MAX) ? -1 : ans << endl;
 }
 
 int main()
 {
     fast_io();
     int t = 1;
-    cin >> t;
+    // cin >> t;
     while (t--)
         solve();
     return 0;
