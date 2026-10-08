@@ -75,7 +75,8 @@ ll mod_pow(ll a, ll b, ll m = MOD)
     a %= m;
     while (b)
     {
-        if (b & 1) res = mod_mul(res, a, m);
+        if (b & 1)
+            res = mod_mul(res, a, m);
         a = mod_mul(a, a, m);
         b >>= 1;
     }
@@ -98,7 +99,8 @@ struct Comb
     }
     ll nCr(int n, int r)
     {
-        if (r < 0 || r > n) return 0;
+        if (r < 0 || r > n)
+            return 0;
         return mod_mul(fact[n], mod_mul(inv_fact[r], inv_fact[n - r]));
     }
 };
@@ -118,7 +120,8 @@ struct Sieve
             }
             for (int p : primes)
             {
-                if (p > min_prime[i] || (long long)i * p > n) break;
+                if (p > min_prime[i] || (long long)i * p > n)
+                    break;
                 min_prime[i * p] = p;
             }
         }
@@ -142,17 +145,24 @@ struct Sieve
 template <typename T>
 void read(vector<T> &v, int start = 0)
 {
-    for (int i = start; i < sz(v); ++i) cin >> v[i];
+    for (int i = start; i < sz(v); ++i)
+        cin >> v[i];
 }
 template <typename T>
 void print(const vector<T> &v, int start = 0)
 {
-    for (int i = start; i < sz(v); ++i) cout << v[i] << ' ';
+    for (int i = start; i < sz(v); ++i)
+        cout << v[i] << ' ';
     cout << endl;
 }
 
 void solve()
 {
+    int n;
+    cin>>n;
+    vi a(n);
+    read(a);
+
     
 }
 

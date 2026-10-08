@@ -127,7 +127,55 @@ void solve()
      vi a(n);
      read(a);
 
-     
+     vector<pii> table;
+     int j = 0;
+     while (table.size() < n)
+     {
+          for (int i = 0; i <= j; i++)
+          {
+               table.pb({i, j - i});
+          }
+          j++;
+     }
+
+     // vector<bool> used(n+1,false);
+     int cur = 0;
+     priority_queue<tuple<int, int, int>, vector<tuple<int, int, int>>, greater<tuple<int, int, int>>> pq;
+     for (int i = 0; i < n; i++)
+     {
+          if (a[i] == 0)
+          {
+               int x = table[cur].fi;
+               int y = table[cur].se;
+               int sum = x + y;
+               cout << 3 * x + 1 << " " << 3 * y + 1 << endl;
+               pq.push({3 * sum + 3, 3 * x + 1, 3 * y + 2});
+               pq.push({3 * sum + 3, 3 * x + 2, 3 * y + 1});
+               pq.push({3 * sum + 6, 3 * x + 2, 3 * y + 2});
+               cur++;
+          }
+          else
+          {
+               int x = table[cur].fi;
+               int y = table[cur].se;
+               int sum = x + y;
+               tuple<int, int, int> top = {3 * sum + 2, 3 * x + 1, 3 * y + 1};
+               if (pq.empty() || pq.top() > top)
+               {
+                    cout << 3 * x + 1 << " " << 3 * y + 1 << endl;
+                    pq.emplace(3 * sum + 3, 3 * x + 1, 3 * y + 2);
+                    pq.emplace(3 * sum + 3, 3 * x + 2, 3 * y + 1);
+                    pq.emplace(3 * sum + 6, 3 * x + 2, 3 * y + 2);
+                    cur++;
+               }
+               else
+               {
+                    auto [time, x, y] = pq.top();
+                    cout << x << " " << y << endl;
+                    pq.pop();
+               }
+          }
+     }
 }
 
 int main()

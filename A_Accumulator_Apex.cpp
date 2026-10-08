@@ -158,7 +158,87 @@ void print(const vector<T> &v, int start = 0)
 
 void solve()
 {
-    
+    ll x, k;
+    cin >> x >> k;
+    // vll2 list(k + 1, vll());
+    // fr(1, k + 1)
+    // {
+    //     int l;
+    //     cin >> l;
+    //     list[i].resize(l);
+    //     read(list[i]);
+    // }
+
+    // vll2 pref_sum(k + 1, vll());
+    vector<vector<pll>> a(k+1);
+    // pref_sum[i].resize(list[i].size() + 1);
+    // ll cur_sum = 0, mx_sum = 0, mn_sum = -LINF, cur_mn = -LINF;
+    // fr1(j, 1, sz(list[i]) + 1)
+    // {
+    //     cur_sum += list[i][j - 1];
+    //     cur_mn = min(cur_mn, cur_sum);
+    //     if (cur_sum > mx_sum)
+    //         mx_sum = cur_sum, mn_sum = cur_mn;
+    // }
+    // if (mx_sum > 0)
+    //     a.pb({mx_sum, mn_sum});
+
+    // auto it = max_element(all(pref_sum[i])) - pref_sum[i].begin();
+    // ll mn = 0;
+    // for (int j = 0; j < it; j++)
+    //     mn = min(mn, pref_sum[i][j]);
+
+    // a.pb({*max_element(all(pref_sum[i])), mn});
+    fr1(j, 1, k + 1)
+    {
+        ll l;
+        cin >> l;
+        ll cur_sum = 0, cur_mn = 0;
+        for (ll i = 0; i < l; i++)
+        {
+            ll x;
+            cin >> x;
+            cur_sum += x;
+            cur_mn = min(cur_mn, cur_sum);
+            // if (cur_sum > mx_sum)
+            //     mx_sum = cur_sum, mn_sum = cur_mn;
+            if (cur_sum > 0)
+            {
+                a[j].pb({cur_sum, cur_mn});
+                cur_sum = 0;
+                cur_mn = 0;
+            }
+        }
+        // if (mx_sum > 0)
+        //     a.pb({mx_sum, mn_sum});
+    }
+
+    struct Cmp
+    {
+        bool operator()(const pair<pll, ll> &a, const pair<pll, ll> &b) const
+        {
+            return a.fi.se < b.fi.se;
+        }
+    };
+
+    priority_queue<pair<pll, int>, vector<pair<pll, int>>, Cmp> pq;
+    // int i=0;
+    for (int i = 1; i <= k; i++)
+        if(!a[i].empty())
+            pq.push({a[i][0], i});
+
+    vll cnt(k + 1, 0);
+    while (!pq.empty() && x + pq.top().fi.se >= 0)
+    {
+        auto [p, idx] = pq.top();
+        pq.pop();
+        x += p.fi;
+        cnt[idx]++;
+        if (cnt[idx] < a[idx].size())
+            pq.push({a[idx][cnt[idx]], idx});
+    }
+
+    cout << x << '\n';
 }
 
 int main()

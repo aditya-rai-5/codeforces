@@ -1,0 +1,130 @@
+
+<style>
+*{box-sizing:border-box}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+.pb{flex:1;padding:10px 8px;border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;cursor:pointer;text-align:left;transition:background .15s;font-size:13px;color:var(--color-text-primary);font-family:inherit}
+.pb:hover{background:var(--color-background-secondary)}
+.pb.a1{border:1.5px solid #1D9E75;background:#E1F5EE}.pb.a2{border:1.5px solid #185FA5;background:#E6F1FB}.pb.a3{border:1.5px solid #7F77DD;background:#EEEDFE}.pb.a4{border:1.5px solid #BA7517;background:#FAEEDA}
+.c1{color:#0F6E56}.c2{color:#185FA5}.c3{color:#534AB7}.c4{color:#854F0B}
+@media(prefers-color-scheme:dark){.pb.a1{border-color:#5DCAA5;background:#04342C}.pb.a2{border-color:#378ADD;background:#042C53}.pb.a3{border-color:#AFA9EC;background:#26215C}.pb.a4{border-color:#EF9F27;background:#412402}.c1{color:#5DCAA5}.c2{color:#378ADD}.c3{color:#AFA9EC}.c4{color:#EF9F27}}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;margin:3px 3px 3px 0}
+.tg{background:#E1F5EE;color:#085041}.tbl{background:#E6F1FB;color:#0C447C}.tp{background:#EEEDFE;color:#3C3489}.ta{background:#FAEEDA;color:#633806}
+@media(prefers-color-scheme:dark){.tg{background:#085041;color:#9FE1CB}.tbl{background:#042C53;color:#B5D4F4}.tp{background:#26215C;color:#CECBF6}.ta{background:#412402;color:#FAC775}}
+</style>
+
+<h2 class="sr-only">Codeforces 1900 to 2600–2700 — interactive 18-month roadmap with phase topics and daily schedule</h2>
+
+<div style="padding:1.5rem 0 0">
+  <div style="display:flex;justify-content:space-between;margin-bottom:1.25rem">
+    <div>
+      <p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 1px">Current</p>
+      <p style="font-size:24px;font-weight:500;margin:0;color:var(--color-text-primary)">1900</p>
+      <p style="font-size:12px;color:var(--color-text-secondary);margin:2px 0 0">Candidate Master</p>
+    </div>
+    <div style="text-align:center">
+      <p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 1px">Timeline</p>
+      <p style="font-size:20px;font-weight:500;margin:0;color:var(--color-text-primary)">18 months</p>
+      <p style="font-size:12px;color:var(--color-text-secondary);margin:2px 0 0">4 phases</p>
+    </div>
+    <div style="text-align:right">
+      <p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 1px">Target</p>
+      <p style="font-size:24px;font-weight:500;margin:0;color:var(--color-text-primary)">2600–2700</p>
+      <p style="font-size:12px;color:var(--color-text-secondary);margin:2px 0 0">Int. Grandmaster</p>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1.5rem">
+    <div style="height:5px;border-radius:3px;background:var(--color-background-secondary);overflow:hidden;margin-bottom:5px">
+      <div id="bar" style="height:100%;width:0%;background:var(--color-text-info);border-radius:3px;transition:width .8s ease"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between">
+      <span style="font-size:11px;color:var(--color-text-secondary)">1900</span>
+      <span style="font-size:11px;color:var(--color-text-secondary)">2100</span>
+      <span style="font-size:11px;color:var(--color-text-secondary)">2300</span>
+      <span style="font-size:11px;color:var(--color-text-secondary)">2500</span>
+      <span style="font-size:11px;color:var(--color-text-secondary)">2600+</span>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:1rem">
+    <button class="pb a1" onclick="go(1)" id="b1">
+      <span class="c1" style="font-size:11px;font-weight:500;display:block;margin-bottom:1px">M1–3</span>
+      <span style="font-weight:500;font-size:14px;display:block">1900→2100</span>
+      <span style="font-size:11px;color:var(--color-text-secondary)">Master</span>
+    </button>
+    <button class="pb" onclick="go(2)" id="b2">
+      <span class="c2" style="font-size:11px;font-weight:500;display:block;margin-bottom:1px">M4–7</span>
+      <span style="font-weight:500;font-size:14px;display:block">2100→2300</span>
+      <span style="font-size:11px;color:var(--color-text-secondary)">Int. Master</span>
+    </button>
+    <button class="pb" onclick="go(3)" id="b3">
+      <span class="c3" style="font-size:11px;font-weight:500;display:block;margin-bottom:1px">M8–12</span>
+      <span style="font-weight:500;font-size:14px;display:block">2300→2500</span>
+      <span style="font-size:11px;color:var(--color-text-secondary)">Grandmaster</span>
+    </button>
+    <button class="pb" onclick="go(4)" id="b4">
+      <span class="c4" style="font-size:11px;font-weight:500;display:block;margin-bottom:1px">M13–18</span>
+      <span style="font-weight:500;font-size:14px;display:block">2500→2600+</span>
+      <span style="font-size:11px;color:var(--color-text-secondary)">Int. GM</span>
+    </button>
+  </div>
+
+  <div id="det" style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem"></div>
+
+  <div style="border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem">
+    <p style="font-size:14px;font-weight:500;margin:0 0 12px;color:var(--color-text-primary)">Daily practice structure</p>
+    <div style="display:flex;gap:12px;padding:10px 0;border-bottom:.5px solid var(--color-border-tertiary)">
+      <span style="min-width:74px;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:500;background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-tertiary);flex-shrink:0;text-align:center;align-self:flex-start;margin-top:1px">Morning</span>
+      <div><p style="font-size:13px;font-weight:500;margin:0 0 2px;color:var(--color-text-primary)">1–2 problems at or just above your level</p><p style="font-size:12px;color:var(--color-text-secondary);margin:0;line-height:1.5">45–90 min per problem. No hints until you've spent 60 min of genuine effort.</p></div>
+    </div>
+    <div style="display:flex;gap:12px;padding:10px 0;border-bottom:.5px solid var(--color-border-tertiary)">
+      <span style="min-width:74px;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:500;background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-tertiary);flex-shrink:0;text-align:center;align-self:flex-start;margin-top:1px">Afternoon</span>
+      <div><p style="font-size:13px;font-weight:500;margin:0 0 2px;color:var(--color-text-primary)">Topic study and implementation</p><p style="font-size:12px;color:var(--color-text-secondary);margin:0;line-height:1.5">30 min read theory → code it from scratch → 2 problems using that topic.</p></div>
+    </div>
+    <div style="display:flex;gap:12px;padding:10px 0;border-bottom:.5px solid var(--color-border-tertiary)">
+      <span style="min-width:74px;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:500;background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-tertiary);flex-shrink:0;text-align:center;align-self:flex-start;margin-top:1px">Evening</span>
+      <div><p style="font-size:13px;font-weight:500;margin:0 0 2px;color:var(--color-text-primary)">Contest or upsolve session</p><p style="font-size:12px;color:var(--color-text-secondary);margin:0;line-height:1.5">Contest day: give everything. Off day: upsolve 2–3 problems from the last contest.</p></div>
+    </div>
+    <div style="display:flex;gap:12px;padding:10px 0">
+      <span style="min-width:74px;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:500;background:var(--color-background-secondary);color:var(--color-text-secondary);border:.5px solid var(--color-border-tertiary);flex-shrink:0;text-align:center;align-self:flex-start;margin-top:1px">Weekly</span>
+      <div><p style="font-size:13px;font-weight:500;margin:0 0 2px;color:var(--color-text-primary)">One hard problem — 3+ hours dedicated</p><p style="font-size:12px;color:var(--color-text-secondary);margin:0;line-height:1.5">Rated 300+ above you. Resist editorials. This is where real intuition forms.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const D={
+  1:{pct:25,tag:'tg',cc:'c1',months:'Months 1–3',name:'Phase 1 — building toward Master',goal:'Consistently solve Div 1 C problems within contest time',
+    topics:['Convex Hull Trick','Divide and conquer DP',"Knuth's DP optimization",'SCC (Tarjan & Kosaraju)','2-SAT','Bridges & articulation points','Aho-Corasick automaton','Z-function (advanced)','Matrix exponentiation','Chinese Remainder Theorem','DSU with rollback','Sparse table & RMQ'],
+    cards:[{t:'Contest targets',b:'Every Div 2, Div 1+2, Educational round. Goal: solve A+B+C within time. Always attempt D.'},{t:'Weekly problem quota',b:'10–12 total. Mix of DP, Graphs, Math; 4 problems from the 1900–2100 CF range.'},{t:'Upsolve rule',b:'After every contest, upsolve up to D. Read editorial, then code it from scratch — no copy-paste.'},{t:'Resources',b:'CP-Algorithms.com for every topic. CF Edu section. Atcoder Educational DP Contest.'}]},
+  2:{pct:50,tag:'tbl',cc:'c2',months:'Months 4–7',name:'Phase 2 — breaking into Int. Master',goal:'Solve Div 1 D problems within contest time',
+    topics:['Heavy-Light Decomposition','Centroid decomposition','Persistent segment trees',"Dinic's max flow",'Min cost max flow','Suffix arrays + LCP array','Suffix Automaton (SAM)','Li Chao tree',"DP on broken profiles","Mo's algorithm (offline)",'Sqrt decomposition','Advanced bitmask DP'],
+    cards:[{t:'Contest targets',b:'All rated contests. Clear A+B+C in 30 min. Spend all remaining time on D.'},{t:'Weekly problem quota',b:'8–10: 3 tree problems, 3 flow/matching, 2–4 from your identified weak spots.'},{t:'Upsolve rule',b:'Upsolve D and E every contest. Spend 3+ hours on each before reading any editorial.'},{t:'Resources',b:'KACTL (KTH notebook). USACO Guide Platinum sections. CF topic editorial blogs.'}]},
+  3:{pct:75,tag:'tp',cc:'c3',months:'Months 8–12',name:'Phase 3 — entering Grandmaster',goal:'Solve Div 1 E problems; reach Grandmaster (2400+)',
+    topics:['Link-Cut Trees (LCT)','SAM — advanced applications','Palindrome tree (Eertree)','FFT / NTT','Polynomial multiplication & inversion','Matroid intersection','Segment Tree Beats','Advanced Sprague-Grundy','Virtual tree technique','Rotating calipers','SMAWK algorithm','Online-offline DP'],
+    cards:[{t:'Contest targets',b:'CF Global Rounds and Div 1. Target 3–4 solves per round. Aim for top 500 globally.'},{t:'Weekly problem quota',b:'6–8 problems, all rated 2100+. At least 2 from ICPC or IOI archives.'},{t:'Upsolve rule',b:'E and F problems only. 4+ hours before reading even a partial hint — not a full editorial.'},{t:'Resources',b:'IOI and ICPC World Finals archives. TopCoder SRM blogs. Atcoder Grand Contests.'}]},
+  4:{pct:100,tag:'ta',cc:'c4',months:'Months 13–18',name:'Phase 4 — IGM push',goal:'Build creative problem-solving intuition; reach IGM',
+    topics:['Wavelet trees','Offline dynamic connectivity','Segment tree of segment trees','Berlekamp-Massey','Advanced polynomial hashing','Inclusion-exclusion (advanced counting)','Randomized algorithms','Kinetic data structures','König / Dilworth / Hall — deep','Advanced computational geometry','3000+ rated CF problems','Zero editorial reliance — invent solutions'],
+    cards:[{t:'Contest targets',b:'Every CF Global Round. ICPC regionals if eligible. Target top 200–500 per round.'},{t:'Weekly problem quota',b:'5–7 problems, all 2600+ rated. 80% should be things you cannot solve yet.'},{t:'Upsolve rule',b:'Editorial only after 5+ genuine hours. This is where elite intuition is actually built.'},{t:'Resources',b:'Tourist, Petr, Um_nik solution analyses. Red and IGM competitor blogs on CF.'}]}
+};
+
+function go(n){
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('b'+i).className='pb'+(i===n?' a'+n:'');
+  });
+  const p=D[n];
+  document.getElementById('bar').style.width=p.pct+'%';
+  const tags=p.topics.map(t=>`<span class="tag ${p.tag}">${t}</span>`).join('');
+  const cards=p.cards.map(c=>`<div style="padding:10px 12px;background:var(--color-background-primary);border-radius:var(--border-radius-md);border:.5px solid var(--color-border-tertiary)"><p style="font-size:13px;font-weight:500;margin:0 0 4px;color:var(--color-text-primary)">${c.t}</p><p style="font-size:12px;color:var(--color-text-secondary);margin:0;line-height:1.5">${c.b}</p></div>`).join('');
+  document.getElementById('det').innerHTML=`
+    <div style="margin-bottom:10px">
+      <p class="${p.cc}" style="font-size:11px;font-weight:500;margin:0 0 2px">${p.months}</p>
+      <p style="font-size:15px;font-weight:500;margin:0;color:var(--color-text-primary)">${p.name}</p>
+    </div>
+    <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 14px;border-left:2px solid var(--color-border-secondary);border-radius:0;padding-left:10px;line-height:1.5">${p.goal}</p>
+    <p style="font-size:11px;font-weight:500;color:var(--color-text-secondary);margin:0 0 8px">Topics to master</p>
+    <div style="margin-bottom:14px">${tags}</div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">${cards}</div>`;
+}
+go(1);
+</script>

@@ -117,10 +117,34 @@ void print(const vector<T> &v)
 
 void solve()
 {
-    int n, x;
+    ll n, x;
     cin >> n >> x;
-    ll ans=0;
-    
+    ll ans = 0;
+    ll a_max = min<ll>(sqrt(n / 3.0), x / 3);
+
+    for (ll i = 1; i <= a_max; i++)
+    {
+        ll b_max = min<ll>((x - i) / 2, sqrt(i * i + n) - i);
+        if (b_max >= x || b_max < 1)
+            continue;
+        for (ll j = i; j <= b_max; j++)
+        {
+            ll c_min = min<ll>((n - i * j) / (i + j), x - i - j);
+            if (c_min < 1 || c_min >= x)
+                continue;
+            if (c_min < j) continue;
+
+            if (i == j) {
+                ans += 1; 
+                ans += 3 * (c_min - j); 
+            } 
+            else {
+                ans += 3; 
+                ans += 6 * (c_min - j); 
+            }
+        }
+    }
+    cout << ans << '\n';
 }
 
 int main()
